@@ -1,0 +1,14 @@
+Owi VPS Sentinel evidence
+
+./.gitignore
+./README.md
+./app/__pycache__/main.cpython-311.pyc
+./app/main.py
+./app/static/style.css
+./app/templates/index.html
+./evidence/app-dashboard.png
+./evidence/project-terminal.txt
+./requirements.txt
+
+--- API health sample ---
+{"status":"ok","generated_at":"2026-05-14 17:08:56 UTC","host":{"hostname":"instance-20260509-041811","platform":"Linux-6.1.0-47-cloud-amd64-x86_64-with-glibc2.36","python":"3.11.2","uptime":"3 days, 0:14:55"},"cpu":{"percent":0.0,"cores":8,"loadavg":[0.0849609375,0.115234375,0.04931640625]},"memory":{"percent":10.6,"used_gb":3.33,"total_gb":31.35},"disk":{"percent":45.0,"used_gb":22.06,"total_gb":48.98},"gpu":{"available":false,"message":"No NVIDIA GPU detected on this host. Ready for rented GPU VPS sessions.","devices":[]},"agents":[{"pid":481,"name":"networkd-dispat","cpu":"-","mem":"-","started":"active","cmd":"/usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers"},{"pid":562,"name":"unattended-upgr","cpu":"-","mem":"-","started":"active","cmd":"/usr/bin/python3 /usr/sh

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owi VPS Sentinel</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero card">
+      <div>
+        <p class="eyebrow">AI Agent Infrastructure Dashboard</p>
+        <h1>Owi VPS Sentinel</h1>
+        <p class="lead">A compact monitoring app for autonomous agents, rented GPU VPS sessions, and production runtime visibility.</p>
+      </div>
+      <div class="pill">Generated: {{ data.generated_at }}</div>
+    </header>
+
+    <section class="grid two">
+      <article class="card">
+        <h2>Host Identity</h2>
+        <ul>
+          <li><strong>Hostname:</strong> {{ data.host.hostname }}</li>
+          <li><strong>Platform:</strong> {{ data.host.platform }}</li>
+          <li><strong>Python:</strong> {{ data.host.python }}</li>
+          <li><strong>Uptime:</strong> {{ data.host.uptime }}</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Workflow Summary</h2>
+        <ol>
+          {% for step in data.workflow %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+      </article>
+    </section>
+
+    <section class="grid three">
+      <article class="card metric">
+        <h3>CPU</h3>
+        <div class="big">{{ data.cpu.percent }}%</div>
+        <p>{{ data.cpu.cores }} logical cores</p>
+      </article>
+      <article class="card metric">
+        <h3>Memory</h3>
+        <div class="big">{{ data.memory.percent }}%</div>
+        <p>{{ data.memory.used_gb }} / {{ data.memory.total_gb }} GB</p>
+      </article>
+      <article class="card metric">
+        <h3>Disk</h3>
+        <div class="big">{{ data.disk.percent }}%</div>
+        <p>{{ data.disk.used_gb }} / {{ data.disk.total_gb }} GB</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>GPU Telemetry</h2>
+      {% if data.gpu.available %}
+        {% for gpu in data.gpu.devices %}
+        <div class="gpu-row">
+          <div>
+            <strong>{{ gpu.name }}</strong>
+            <p>Utilization: {{ gpu.utilization }}% · VRAM: {{ gpu.memory_used_mb }} / {{ gpu.memory_total_mb }} MB</p>
+          </div>
+          <div class="gpu-meta">{{ gpu.temperature_c }}°C · {{ gpu.power_w }}W</div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p>{{ data.gpu.message }}</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>Agent / Runtime Processes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PID</th>
+              <th>Name</th>
+              <th>CPU%</th>
+              <th>MEM%</th>
+              <th>Started</th>
+              <th>Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for proc in data.agents %}
+            <tr>
+              <td>{{ proc.pid }}</td>
+              <td>{{ proc.name }}</td>
+              <td>{{ proc.cpu }}</td>
+              <td>{{ proc.mem }}</td>
+              <td>{{ proc.started }}</td>
+              <td><code>{{ proc.cmd }}</code></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>REST API: <code>/api/health</code></span>
+      <span>Made by Owi for AI-native VPS operations.</span>
+    </footer>
+  </div>
+</body>
+</html>
